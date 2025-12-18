@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Graph Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/cytoscape@3.24.0/dist/cytoscape.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+  <div class="max-w-4xl mx-auto flex flex-col gap-4">
+    <div class="bg-white p-4 rounded shadow w-full">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <h2 class="font-semibold text-sm">Thêm node</h2>
+          <form id="node-form" class="space-y-2 mt-2">
+            <input id="node-content" class="w-full border p-2 rounded text-sm" placeholder="Nội dung (id & label)" />
+            <select id="node-type" class="w-full border p-2 rounded text-sm">
+              <option value="family">family</option>
+              <option value="node">node</option>
+              <option value="example">example</option>
+            </select>
+            <button class="bg-blue-600 text-white px-3 py-1 rounded text-sm" type="submit">Add</button>
+          </form>
+        </div>
+
+        <div>
+          <h2 class="font-semibold text-sm">Thêm liên kết</h2>
+          <form id="edge-form" class="space-y-2 mt-2">
+            <input id="edge-source" class="w-full border p-2 rounded text-sm" placeholder="source id" />
+            <input id="edge-target" class="w-full border p-2 rounded text-sm" placeholder="target id" />
+            <select id="edge-type" class="w-full border p-2 rounded text-sm">
+              <option value="synonym">Synonym</option>
+              <option value="antonym">Antonym</option>
+            </select>
+            <button class="bg-green-600 text-white px-3 py-1 rounded text-sm" type="submit">Add</button>
+          </form>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-sm">Lưu / Tải JSON & Hành động</h3>
+          <div class="flex gap-2">
+            <button id="export-json" class="flex-1 bg-indigo-600 text-white px-3 py-1 rounded text-sm">Export</button>
+            <button id="save-local" class="flex-1 bg-yellow-500 text-white px-3 py-1 rounded text-sm">Save</button>
+          </div>
+          <div class="flex gap-2">
+            <label class="flex-1 bg-gray-200 text-gray-800 px-3 py-1 rounded text-center cursor-pointer text-sm">
+              Import
+              <input id="import-file" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="load-local" class="flex-1 bg-gray-700 text-white px-3 py-1 rounded text-sm">Load</button>
+          </div>
+          <div class="flex gap-2">
+            <button id="edit-selected" class="flex-1 bg-sky-600 text-white px-3 py-1 rounded text-sm">Edit</button>
+            <button id="delete-selected" class="flex-1 bg-red-600 text-white px-3 py-1 rounded text-sm">Delete</button>
+          </div>
+          <div class="text-xs text-gray-600">Ghi chú: JSON chứa `nodes` và `edges` theo định dạng Cytoscape.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow w-full">
+      <h2 class="font-semibold mb-2">Graph visualization</h2>
+      <div id="cy" class="w-full" style="height:420px;min-height:320px;max-height:520px;"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

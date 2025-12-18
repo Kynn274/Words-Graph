@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "data": {
+        "id": "prevention_(n)",
+        "label": "prevention (n)",
+        "type": "node"
+      }
+    },
+    {
+      "data": {
+        "id": "preventive_(a)",
+        "label": "preventive (a)",
+        "type": "family"
+      }
+    },
+    {
+      "data": {
+        "id": "prevent_(v)",
+        "label": "prevent (v)",
+        "type": "family"
+      }
+    },
+    {
+      "data": {
+        "id": "avoidance_(n)",
+        "label": "avoidance (n)",
+        "type": "node"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "data": {
+        "id": "e1",
+        "source": "preventive_(a)",
+        "target": "prevention_(n)",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "id": "e2",
+        "source": "prevent_(v)",
+        "target": "prevention_(n)",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "id": "e3",
+        "source": "avoidance_(n)",
+        "target": "prevention_(n)",
+        "type": "synonym"
+      }
+    }
+  ]
+}
